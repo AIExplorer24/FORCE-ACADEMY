@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Force Academy – Tactical Fitness by Abhishek Bhoi</title>
+  <meta name="description" content="Train Like a Warrior. Win Like a Leader. India's premier tactical fitness coaching for Police, Army & Defence aspirants.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ===== REVIEW STYLES ===== */
+    .star-btn-review { cursor: pointer; color: var(--steel); transition: color 0.15s; font-size: 2rem; }
+    .star-btn-review.active { color: var(--khaki); }
+    .review-card { background: var(--black); border: 1px solid rgba(200,169,110,0.2); padding: 1.5rem; }
+    .review-name { font-family: var(--display); font-size: 1.3rem; color: var(--white); }
+    .review-stars { color: var(--khaki); letter-spacing: 3px; margin: 0.5rem 0; }
+    .review-comment { color: var(--steel); font-size: 0.95rem; line-height: 1.6; }
+    .review-date { font-family: var(--mono); font-size: 0.65rem; color: var(--steel); margin-top: 1rem; text-transform: uppercase; }
+    
+    :root {
+      --khaki: #C8A96E;
+      --olive: #4A5240;
+      --army: #2E3B2E;
+      --black: #0D0D0D;
+      --charcoal: #1A1A1A;
+      --steel: #8A8F80;
+      --cream: #F5F0E8;
+      --alert: #D64F2A;
+      --white: #FFFFFF;
+      --mono: 'Share Tech Mono', monospace;
+      --display: 'Bebas Neue', sans-serif;
+      --body: 'Rajdhani', sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{background:var(--black);color:var(--cream);font-family:var(--body);font-size:1.05rem;line-height:1.65;overflow-x:hidden;}
+    img{display:block;max-width:100%;}
+    a{color:inherit;text-decoration:none;}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+    .section{padding:5rem 0;}
+    .section-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.25em;color:var(--khaki);text-transform:uppercase;margin-bottom:.75rem;}
+    .section-title{font-family:var(--display);font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:.03em;color:var(--white);margin-bottom:1.5rem;}
+    .divider{width:48px;height:3px;background:var(--khaki);margin:1.25rem 0 2rem;}
+    .btn{display:inline-block;font-family:var(--display);font-size:1.2rem;letter-spacing:.08em;padding:.75rem 2rem;border:2px solid var(--khaki);color:var(--khaki);cursor:pointer;background:transparent;transition:.2s;text-align:center;}
+    .btn:hover{background:var(--khaki);color:var(--black);}
+    .btn-solid{background:var(--khaki);color:var(--black);}
+    .btn-solid:hover{background:transparent;color:var(--khaki);}
+    .btn-alert{background:var(--alert);border-color:var(--alert);color:var(--white);}
+    .btn-alert:hover{background:transparent;color:var(--alert);}
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.018) 39px,rgba(255,255,255,.018) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.018) 39px,rgba(255,255,255,.018) 40px);}
+    nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,169,110,.2);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;}
+    .nav-logo{display:flex;align-items:center;}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{font-family:var(--mono);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--steel);}
+    .nav-links a:hover{color:var(--khaki);}
+    .nav-cta{font-family:var(--display);font-size:1rem;letter-spacing:.08em;padding:.45rem 1.2rem;background:var(--khaki);color:var(--black);border:none;cursor:pointer;}
+    #nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+    #nav-toggle span{display:block;width:24px;height:2px;background:var(--cream);}
+    @media(max-width:768px){
+      #nav-toggle{display:flex;}
+      .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:rgba(13,13,13,.97);flex-direction:column;gap:0;padding:1rem 0;}
+      .nav-links.open{display:flex;}
+      .nav-links a{padding:.9rem 1.5rem;display:block;color:var(--cream);}
+      .nav-cta{display:none;}
+    }
+    #hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(160deg,rgba(13,13,13,.85) 40%,rgba(46,59,46,.6) 100%),url('https://images.unsplash.com/photo-1517964706594-1e9b9e30e88c?w=1600&q=80') center/cover no-repeat;padding-top:62px;position:relative;}
+    .hero-tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;color:var(--khaki);text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem;}
+    .hero-tag::before{content:'';display:block;width:32px;height:2px;background:var(--khaki);}
+    .hero-title{font-family:var(--display);font-size:clamp(3.5rem,12vw,7rem);line-height:.92;color:var(--white);margin-bottom:1.5rem;}
+    .hero-title em{color:var(--khaki);font-style:normal;}
+    .hero-sub{font-size:1.2rem;color:var(--steel);max-width:540px;margin-bottom:2.5rem;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+    .hero-stats{display:flex;gap:3rem;margin-top:3.5rem;flex-wrap:wrap;}
+    .hero-stat-num{font-family:var(--display);font-size:2.8rem;color:var(--khaki);}
+    .hero-stat-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:var(--steel);}
+    .ticker-wrap{background:var(--khaki);padding:.55rem 0;overflow:hidden;}
+    .ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:ticker 28s linear infinite;}
+    .ticker-track span{font-family:var(--display);font-size:1rem;letter-spacing:.12em;color:var(--black);text-transform:uppercase;}
+    @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    .programs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:1rem;}
+    .program-card{border:1px solid rgba(200,169,110,.18);background:var(--charcoal);padding:1.5rem;transition:.25s;}
+    .program-card:hover{border-color:var(--khaki);transform:translateY(-4px);}
+    .program-name{font-family:var(--display);font-size:2rem;color:var(--white);}
+    .program-location{font-family:var(--mono);font-size:.7rem;color:var(--khaki);margin:.5rem 0;}
+    .program-desc{color:var(--steel);margin:.75rem 0;font-size:.95rem;}
+    .program-price{font-family:var(--display);font-size:2.2rem;color:var(--khaki);margin:1rem 0;}
+    details summary{cursor:pointer;list-style:none;}
+    details summary::-webkit-details-marker{display:none;}
+    .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(120px);background:var(--khaki);color:var(--black);font-family:var(--display);padding:.9rem 2rem;z-index:9999;transition:.4s;border-radius:4px;}
+    .toast.show{transform:translateX(-50%) translateY(0);}
+    footer{background:#080808;padding:2.5rem 0;text-align:center;}
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="160" height="48">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C8A96E"/>
+            <stop offset="100%" stop-color="#A5834E"/>
+          </linearGradient>
+        </defs>
+        <path d="M30,20 L80,10 L130,20 L130,55 C130,85 80,110 80,110 C80,110 30,85 30,55 L30,20 Z" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+        <path d="M35,25 L80,16 L125,25 L125,55 C125,80 80,102 80,102 C80,102 35,80 35,55 Z" fill="rgba(200,169,110,0.1)"/>
+        <polygon points="80,35 88,55 110,55 93,68 100,88 80,76 60,88 67,68 50,55 72,55" fill="url(#goldGrad)"/>
+        <text x="155" y="48" font-family="'Bebas Neue', sans-serif" font-size="36" fill="#FFFFFF" font-weight="bold" letter-spacing="4">FORCE</text>
+        <text x="155" y="85" font-family="'Bebas Neue', sans-serif" font-size="36" fill="url(#goldGrad)" font-weight="bold" letter-spacing="6">ACADEMY</text>
+        <line x1="155" y1="58" x2="330" y2="58" stroke="url(#goldGrad)" stroke-width="2"/>
+      </svg>
+    </div>
+    <button id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Bootcamps</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#register" class="nav-cta">Enlist Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-tag">Force Academy · Gadhinglaj / Kolhapur / Pune</p>
+    <h1 class="hero-title">TRAIN LIKE A<br><em>WARRIOR.</em><br>WIN LIKE A LEADER.</h1>
+    <p class="hero-sub">Tactical fitness coaching for Police, Army & Defence aspirants by Abhishek Bhoi.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn btn-solid">View Bootcamps</a>
+      <a href="#register" class="btn">Register Now</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">5+</div><div class="hero-stat-label">Bootcamp Formats</div></div>
+      <div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Aspirants Trained</div></div>
+      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Field Proven</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>Warrior Endurance · Gadhinglaj &nbsp;◆</span><span>Khaki Selection · Kolhapur &nbsp;◆</span><span>Elite Weekend · Kolhapur &nbsp;◆</span><span>Commando Fitness · Pune &nbsp;◆</span><span>Force Ranker Test Camp &nbsp;◆</span>
+    <span>Warrior Endurance · Gadhinglaj &nbsp;◆</span><span>Khaki Selection · Kolhapur &nbsp;◆</span><span>Elite Weekend · Kolhapur &nbsp;◆</span><span>Commando Fitness · Pune &nbsp;◆</span><span>Force Ranker Test Camp &nbsp;◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <p class="section-label">// About the Coach</p>
+    <h2 class="section-title">ABHISHEK<br>BHOI</h2>
+    <div class="divider"></div>
+    <p style="color:var(--steel);font-size:1.2rem;max-width:800px;line-height:1.8;">
+      I'm Abhishek Bhoi, founder of Force Academy. I started this platform with one mission—to help police and army aspirants become stronger, faster, and more disciplined.<br><br>
+      I understand the struggle of preparation, hard work, and staying consistent while managing real life responsibilities. That is why Force Academy is built for serious candidates who want practical fitness training, motivation, and the right direction.<br><br>
+      My goal is simple: create a community where aspirants train with purpose, track progress, and move one step closer to wearing the uniform.<br><br>
+      This is not just training. This is a mindset. This is Force Academy.
+    </p>
+  </div>
+</section>
+
+<!-- BOOTCAMPS -->
+<section id="programs" class="section" style="background:var(--charcoal);">
+  <div class="container">
+    <p class="section-label">// Bootcamp Programs</p>
+    <h2 class="section-title">CHOOSE YOUR<br>BATTLE</h2>
+    <div class="divider"></div>
+    <div class="programs-grid">
+      
+      <!-- Warrior Endurance -->
+      <div class="program-card">
+        <div class="program-name">Warrior Endurance</div>
+        <div class="program-location">📍 Shivaji Stadium, Gadhinglaj</div>
+        <div class="program-desc"><strong>2 Days · 6-9 AM</strong><br>1600m run, stamina drills, core, mindset session.</div>
+        <div class="program-price">₹499</div>
+        <details style="margin:1rem 0;border-top:1px solid #333;padding-top:1rem;">
+          <summary style="font-family:var(--mono);color:var(--khaki);letter-spacing:2px;font-size:0.8rem;">📋 REQUIREMENTS & RULES</summary>
+          <div style="margin-top:1rem;font-size:0.9rem;color:var(--steel);">
+            <p><strong style="color:var(--cream);">🎒 BRING:</strong> Shoes, Water, Towel, Sportswear, Notebook</p>
+            <p><strong style="color:var(--cream);">⚡ RULES:</strong> 15 min early, no mobile, full effort, both days compulsory.</p>
+          </div>
+        </details>
+        <a href="#register" class="btn" style="width:100%;">Register</a>
+      </div>
+
+      <!-- Khaki Selection -->
+      <div class="program-card">
+        <div class="program-name">Khaki Selection</div>
+        <div class="program-location">📍 Police Ground, Kolhapur</div>
+        <div class="program-desc"><strong>1 Day Intensive · 6-10 AM</strong><br>Police bharti running, form correction, timing test.</div>
+        <div class="program-price">₹299</div>
+        <details style="margin:1rem 0;border-top:1px solid #333;padding-top:1rem;">
+          <summary style="font-family:var(--mono);color:var(--khaki);letter-spacing:2px;font-size:0.8rem;">📋 REQUIREMENTS & RULES</summary>
+          <div style="margin-top:1rem;font-size:0.9rem;color:var(--steel);">
+            <p><strong style="color:var(--cream);">🎒 BRING:</strong> Shoes, Water, Aadhaar copy, Sports dress</p>
+            <p><strong style="color:var(--cream);">⚡ RULES:</strong> Report 5:45 AM, no late entry, maintain discipline.</p>
+          </div>
+        </details>
+        <a href="#register" class="btn" style="width:100%;">Register</a>
+      </div>
+
+      <!-- Elite Weekend -->
+      <div class="program-card">
+        <div class="program-name">Elite Weekend</div>
+        <div class="program-location">📍 Rajaram Ground, Kolhapur</div>
+        <div class="program-desc"><strong>2 Days · Sat-Sun 7-10 AM</strong><br>Fat loss, running basics, nutrition, recovery.</div>
+        <div class="program-price">₹399</div>
+        <details style="margin:1rem 0;border-top:1px solid #333;padding-top:1rem;">
+          <summary style="font-family:var(--mono);color:var(--khaki);letter-spacing:2px;font-size:0.8rem;">📋 REQUIREMENTS & RULES</summary>
+          <div style="margin-top:1rem;font-size:0.9rem;color:var(--steel);">
+            <p><strong style="color:var(--cream);">🎒 BRING:</strong> Shoes, Water, Towel, Light breakfast</p>
+            <p><strong style="color:var(--cream);">⚡ RULES:</strong> No junk food, attend both days, positive attitude.</p>
+          </div>
+        </details>
+        <a href="#register" class="btn" style="width:100%;">Register</a>
+      </div>
+
+      <!-- Commando Fitness -->
+      <div class="program-card">
+        <div class="program-name">Commando Fitness</div>
+        <div class="program-location">📍 Sports Complex, Pune</div>
+        <div class="program-desc"><strong>2 Days Advanced · 5:30-9:30 AM</strong><br>Hill runs, strength circuits, mental toughness.</div>
+        <div class="program-price">₹699</div>
+        <details style="margin:1rem 0;border-top:1px solid #333;padding-top:1rem;">
+          <summary style="font-family:var(--mono);color:var(--khaki);letter-spacing:2px;font-size:0.8rem;">📋 REQUIREMENTS & RULES</summary>
+          <div style="margin-top:1rem;font-size:0.9rem;color:var(--steel);">
+            <p><strong style="color:var(--cream);">🎒 BRING:</strong> Proper shoes, Extra t-shirt, Water, Energy snack</p>
+            <p><strong style="color:var(--cream);">⚡ RULES:</strong> Serious candidates only, no quitting, team discipline.</p>
+          </div>
+        </details>
+        <a href="#register" class="btn" style="width:100%;">Register</a>
+      </div>
+
+      <!-- Force Ranker -->
+      <div class="program-card">
+        <div class="program-name">Force Ranker</div>
+        <div class="program-location">📍 Open Ground, Gadhinglaj</div>
+        <div class="program-desc"><strong>1 Day Test Camp · 6-11 AM</strong><br>Full assessment, leaderboard, personalized plan.</div>
+        <div class="program-price">₹349</div>
+        <details style="margin:1rem 0;border-top:1px solid #333;padding-top:1rem;">
+          <summary style="font-family:var(--mono);color:var(--khaki);letter-spacing:2px;font-size:0.8rem;">📋 REQUIREMENTS & RULES</summary>
+          <div style="margin-top:1rem;font-size:0.9rem;color:var(--steel);">
+            <p><strong style="color:var(--cream);">🎒 BRING:</strong> Shoes, Water, ID proof, Sports dress</p>
+            <p><strong style="color:var(--cream);">⚡ RULES:</strong> Fair test, no cheating, follow instructions.</p>
+          </div>
+        </details>
+        <a href="#register" class="btn" style="width:100%;">Register</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REGISTRATION HUB ========== -->
+<section id="register" class="section" style="background: linear-gradient(180deg, var(--black) 0%, var(--army) 100%);">
+  <div class="container">
+    <p class="section-label">// 3-Step Enlistment</p>
+    <h2 class="section-title">SECURE YOUR SPOT</h2>
+    <div class="divider"></div>
+    
+    <!-- COUNTDOWN TIMER -->
+    <div style="text-align: center; margin-bottom: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.4); border: 1px solid var(--alert); max-width: 600px; margin-left: auto; margin-right: auto;">
+      <p style="font-family: var(--mono); font-size: 0.8rem; letter-spacing: 3px; color: var(--alert); text-transform: uppercase; margin-bottom: 0.5rem;">⏳ NEXT CAMP STARTS IN</p>
+      <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+        <div style="text-align: center; min-width: 60px;">
+          <span id="countdownDays" style="font-family: var(--display); font-size: 2.5rem; color: var(--khaki); line-height: 1;">00</span>
+          <span style="display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--steel);">DAYS</span>
+        </div>
+        <span style="font-family: var(--display); font-size: 2rem; color: var(--alert);">:</span>
+        <div style="text-align: center; min-width: 60px;">
+          <span id="countdownHours" style="font-family: var(--display); font-size: 2.5rem; color: var(--khaki); line-height: 1;">00</span>
+          <span style="display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--steel);">HOURS</span>
+        </div>
+        <span style="font-family: var(--display); font-size: 2rem; color: var(--alert);">:</span>
+        <div style="text-align: center; min-width: 60px;">
+          <span id="countdownMinutes" style="font-family: var(--display); font-size: 2.5rem; color: var(--khaki); line-height: 1;">00</span>
+          <span style="display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--steel);">MINS</span>
+        </div>
+        <span style="font-family: var(--display); font-size: 2rem; color: var(--alert);">:</span>
+        <div style="text-align: center; min-width: 60px;">
+          <span id="countdownSeconds" style="font-family: var(--display); font-size: 2.5rem; color: var(--khaki); line-height: 1;">00</span>
+          <span style="display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--steel);">SECS</span>
+        </div>
+      </div>
+      <p style="margin-top: 1rem; color: var(--steel); font-size: 0.9rem;">
+        <span id="campNameDisplay">Warrior Endurance</span> · <span id="campLocationDisplay">Gadhinglaj</span>
+      </p>
+    </div>
+
+    <!-- STEP 1: CAMP SELECTION + PERSONAL DETAILS -->
+    <div style="max-width: 600px; margin: 0 auto 2rem auto; background: rgba(0,0,0,0.3); border: 1px solid var(--khaki); padding: 1.5rem;">
+      <p style="font-family: var(--display); font-size: 1.5rem; color: var(--khaki); margin-bottom: 1.5rem; text-align: center;">STEP 1: ENLIST NOW</p>
+      
+      <!-- Bootcamp Selector -->
+      <div style="margin-bottom: 1.5rem;">
+        <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.5rem;">SELECT BOOTCAMP</label>
+        <select id="campSelector" style="width: 100%; padding: 0.9rem; background: black; border: 2px solid var(--khaki); color: white; font-family: var(--body); font-size: 1rem;">
+          <option value="Warrior Endurance|499|Gadhinglaj" selected>Warrior Endurance · ₹499 · Gadhinglaj</option>
+          <option value="Khaki Selection|299|Kolhapur">Khaki Selection · ₹299 · Kolhapur</option>
+          <option value="Elite Weekend|399|Kolhapur">Elite Weekend · ₹399 · Kolhapur</option>
+          <option value="Commando Fitness|699|Pune">Commando Fitness · ₹699 · Pune</option>
+          <option value="Force Ranker|349|Gadhinglaj">Force Ranker · ₹349 · Gadhinglaj</option>
+        </select>
+      </div>
+      
+      <!-- Personal Details Form -->
+      <div style="display: grid; gap: 1rem;">
+        <div>
+          <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.25rem;">FULL NAME *</label>
+          <input type="text" id="regName" placeholder="e.g., Rohit Patil" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+        </div>
+        <div>
+          <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.25rem;">WHATSAPP NUMBER *</label>
+          <input type="tel" id="regPhone" placeholder="e.g., 9876543210" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div>
+            <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.25rem;">AGE *</label>
+            <input type="number" id="regAge" placeholder="e.g., 22" min="16" max="50" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+          </div>
+          <div>
+            <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.25rem;">DISTRICT *</label>
+            <input type="text" id="regDistrict" placeholder="e.g., Kolhapur" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+          </div>
+        </div>
+        <div>
+          <label style="font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.25rem;">1600m TIMING (OPTIONAL)</label>
+          <input type="text" id="regTiming" placeholder="e.g., 6:30" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+        </div>
+      </div>
+      <p style="color: var(--steel); font-size: 0.7rem; margin-top: 1rem; text-align: center;">* Required fields</p>
+    </div>
+    
+    <!-- STEP CARDS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+      
+      <!-- Step 2: Pay Fees -->
+      <div style="background: var(--charcoal); border: 1px solid rgba(200,169,110,0.2); padding: 1.8rem 1.2rem; text-align: center;">
+        <div style="background: var(--khaki); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-family: var(--display); font-size: 1.8rem; color: var(--black);">2</div>
+        <h3 style="font-family: var(--display); font-size: 1.8rem; color: var(--white); margin-bottom: 1rem;">PAY FEES</h3>
+        <p style="color: var(--steel); margin-bottom: 1.2rem; font-size: 0.95rem;">Pay via UPI or Razorpay.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <a href="#" class="btn btn-solid" style="font-size: 1rem; padding: 0.7rem; width: 100%;" onclick="alert('Razorpay coming soon. Use UPI for now.');">💳 Pay with Razorpay</a>
+          <button onclick="copyUPI()" class="btn" style="font-size: 1rem; padding: 0.7rem; width: 100%;">📱 Copy UPI ID</button>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 4px;">
+          <p style="font-family: var(--mono); font-size: 0.9rem; color: var(--khaki); word-break: break-all;">bhoiabhishek45@okhdfcbank</p>
+          <p style="font-size: 0.7rem; color: var(--steel); margin-top: 0.25rem;">Scan QR below ↓</p>
+        </div>
+      </div>
+      
+      <!-- Step 3: Confirm Slot -->
+      <div style="background: var(--charcoal); border: 1px solid rgba(200,169,110,0.2); padding: 1.8rem 1.2rem; text-align: center;">
+        <div style="background: var(--alert); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-family: var(--display); font-size: 1.8rem; color: var(--white);">3</div>
+        <h3 style="font-family: var(--display); font-size: 1.8rem; color: var(--white); margin-bottom: 1rem;">CONFIRM SLOT</h3>
+        <p style="color: var(--steel); margin-bottom: 1.2rem; font-size: 0.95rem;">Send payment screenshot on WhatsApp.</p>
+        
+        <button onclick="sendWhatsApp()" class="btn btn-alert" style="width: 100%; display: block; font-size: 1rem; padding: 0.7rem;">
+           📲 SEND SCREENSHOT
+        </button>
+        <p style="font-family: var(--mono); font-size: 0.65rem; color: var(--steel); margin-top: 1rem;">Replies within 2 hours. Jai Hind!</p>
+      </div>
+    </div>
+    
+    <!-- QR + MANUAL UPI -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; max-width: 900px; margin: 2rem auto 0; background: rgba(0,0,0,0.3); border: 1px solid var(--khaki); padding: 1.5rem; align-items: center; justify-content: center;">
+      
+      <div style="text-align: center; min-width: 160px;">
+        <img src="https://i.ibb.co/sJVTGd5T/qr-code.png" alt="UPI QR Code" style="max-width: 160px; width: 100%; height: auto; margin: 0 auto; border: 3px solid var(--khaki); background: white; padding: 6px; border-radius: 8px;">
+        <p style="font-family: var(--mono); font-size: 0.65rem; margin-top: 0.5rem; color: var(--steel);">Scan with any UPI app</p>
+      </div>
+      
+      <div style="flex: 1; min-width: 220px;">
+        <p style="font-family: var(--display); font-size: 1.4rem; color: var(--white); margin-bottom: 0.5rem;">MANUAL UPI</p>
+        <p style="color: var(--steel); margin-bottom: 0.75rem; font-size: 0.9rem;">Send exact amount to:</p>
+        
+        <div style="background: black; padding: 0.8rem; border-left: 4px solid var(--alert); word-break: break-all;">
+          <p style="font-family: var(--mono); font-size: 1.1rem; letter-spacing: 1px; color: var(--khaki); margin-bottom: 0.25rem;">bhoiabhishek45@okhdfcbank</p>
+          <p style="color: var(--cream); font-size: 0.85rem;">Abhishek Bhoi · Union Bank of India</p>
+        </div>
+        
+        <p style="margin-top: 1rem; color: var(--alert); font-size: 0.85rem; line-height: 1.4;">
+          ⚠️ After payment, WhatsApp screenshot to <strong style="color: var(--khaki);">8275507592</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATE PREVIEW -->
+<section id="certificate" class="section" style="background:var(--army);">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">// Earn Your Badge</p>
+    <h2 class="section-title">OFFICIAL CERTIFICATE</h2>
+    <p style="margin-top:2rem;color:var(--steel);">*Every finisher receives a digital certificate.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section" style="background: var(--charcoal);">
+  <div class="container">
+    <p class="section-label">// Warrior Feedback</p>
+    <h2 class="section-title">WHAT ASPIRANTS SAY</h2>
+    <div class="divider"></div>
+
+    <div style="max-width: 700px; margin: 0 auto 3rem auto; background: rgba(0,0,0,0.3); border: 1px solid var(--khaki); padding: 2rem;">
+      <p style="font-family: var(--display); font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem;">LEAVE A REVIEW</p>
+      
+      <div class="field" style="margin-bottom: 1.5rem;">
+        <label style="font-family: var(--mono); font-size: 0.75rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.5rem;">YOUR NAME</label>
+        <input type="text" id="reviewName" placeholder="Jawaan" style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body);">
+      </div>
+
+      <div class="field" style="margin-bottom: 1.5rem;">
+        <label style="font-family: var(--mono); font-size: 0.75rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.5rem;">RATING</label>
+        <div id="starRatingWidget" style="display: flex; gap: 0.5rem; font-size: 2rem;">
+          <span data-value="1" class="star-btn-review">☆</span>
+          <span data-value="2" class="star-btn-review">☆</span>
+          <span data-value="3" class="star-btn-review">☆</span>
+          <span data-value="4" class="star-btn-review">☆</span>
+          <span data-value="5" class="star-btn-review">☆</span>
+        </div>
+        <input type="hidden" id="reviewRating" value="0">
+      </div>
+
+      <div class="field" style="margin-bottom: 1.5rem;">
+        <label style="font-family: var(--mono); font-size: 0.75rem; letter-spacing: 2px; color: var(--steel); display: block; margin-bottom: 0.5rem;">YOUR EXPERIENCE</label>
+        <textarea id="reviewComment" rows="3" placeholder="Tell us about your training..." style="width: 100%; padding: 0.9rem; background: black; border: 1px solid var(--khaki); color: white; font-family: var(--body); resize: vertical;"></textarea>
+      </div>
+
+      <button onclick="submitReview()" class="btn btn-solid" style="width: 100%;">Submit Review</button>
+      <p id="reviewMessage" style="margin-top: 1rem; font-family: var(--mono); font-size: 0.8rem; color: var(--alert);"></p>
+    </div>
+
+    <div id="reviewsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="padding-top: 0;">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200,169,110,0.2); padding-top: 3rem;">
+      <div>
+        <p style="font-family: var(--display); font-size: 1.8rem; color: var(--white);">📞 DIRECT CONNECT</p>
+        <p style="color: var(--steel);">Call/WhatsApp: <strong style="color: var(--khaki);">82755 07592</strong></p>
+        <p style="color: var(--steel);">Email: <strong>abhishek.forceaspirant@gmail.com</strong></p>
+      </div>
+      <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+        <a href="https://www.instagram.com/forceacademy_ab" target="_blank" style="display: flex; align-items: center; gap: 0.5rem; color: var(--cream);">📸 Instagram</a>
+        <a href="https://m.youtube.com/@KhakiDreamerAB" target="_blank" style="display: flex; align-items: center; gap: 0.5rem; color: var(--cream);">▶️ YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div style="font-family:var(--display);font-size:2rem;">FORCE <span style="color:var(--khaki);">ACADEMY</span></div>
+    <p style="font-family:var(--mono);letter-spacing:2px;">Train Like a Warrior. Win Like a Leader.</p>
+    <p style="margin-top:1rem;color:var(--steel);">© 2025 Force Academy. Founded by Abhishek Bhoi.</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ UPI ID Copied!</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- REVIEW SYSTEM ----------
+    let reviews = [];
+    function loadReviews() {
+      const stored = localStorage.getItem('forceAcademyReviews');
+      if (stored) { reviews = JSON.parse(stored); }
+      else {
+        reviews = [
+          { name: 'Rohit Patil', rating: 5, comment: 'Best training for police bharti! Improved my 1600m time by 40 seconds.', date: '2025-04-10' },
+          { name: 'Sagar Jadhav', rating: 4, comment: 'Discipline and motivation are top notch. Abhishek sir pushes you hard.', date: '2025-04-05' },
+          { name: 'Amit Shinde', rating: 5, comment: 'Force Ranker camp showed me exactly where I stand. Worth every rupee.', date: '2025-03-28' }
+        ];
+        localStorage.setItem('forceAcademyReviews', JSON.stringify(reviews));
+      }
+    }
+    function renderReviews() {
+      const container = document.getElementById('reviewsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      reviews.slice().reverse().forEach(r => {
+        const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        card.innerHTML = `<div class="review-name">${r.name}</div><div class="review-stars">${stars}</div><div class="review-comment">"${r.comment}"</div><div class="review-date">${r.date}</div>`;
+        container.appendChild(card);
+      });
+    }
+    function initStarWidget() {
+      const stars = document.querySelectorAll('.star-btn-review');
+      const ratingInput = document.getElementById('reviewRating');
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const value = parseInt(this.getAttribute('data-value'));
+          ratingInput.value = value;
+          stars.forEach((s, index) => {
+            s.textContent = index < value ? '★' : '☆';
+            s.classList.toggle('active', index < value);
+          });
+        });
+        star.addEventListener('mouseenter', function() {
+          const value = parseInt(this.getAttribute('data-value'));
+          stars.forEach((s, index) => { s.textContent = index < value ? '★' : '☆'; });
+        });
+        star.addEventListener('mouseleave', function() {
+          const current = parseInt(ratingInput.value) || 0;
+          stars.forEach((s, index) => {
+            s.textContent = index < current ? '★' : '☆';
+            s.classList.toggle('active', index < current);
+          });
+        });
+      });
+    }
+    window.submitReview = function() {
+      const name = document.getElementById('reviewName').value.trim();
+      const rating = parseInt(document.getElementById('reviewRating').value);
+      const comment = document.getElementById('reviewComment').value.trim();
+      const msgEl = document.getElementById('reviewMessage');
+      if (!name || rating === 0 || !comment) { msgEl.textContent = '⚠️ Please fill all fields and select a rating.'; return; }
+      const newReview = { name, rating, comment, date: new Date().toISOString().split('T')[0] };
+      reviews.push(newReview);
+      localStorage.setItem('forceAcademyReviews', JSON.stringify(reviews));
+      renderReviews();
+      document.getElementById('reviewName').value = '';
+      document.getElementById('reviewComment').value = '';
+      document.getElementById('reviewRating').value = '0';
+      document.querySelectorAll('.star-btn-review').forEach(s => { s.textContent = '☆'; s.classList.remove('active'); });
+      msgEl.textContent = '✅ Review submitted! Jai Hind!';
+      setTimeout(() => msgEl.textContent = '', 3000);
+    };
+
+    // ---------- MOBILE NAV ----------
+    const toggleBtn = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-links');
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+      navMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navMenu.classList.remove('open')));
+    }
+
+    // ---------- TOAST ----------
+    const toast = document.getElementById('toast');
+    function showToast(msg, d=3000) { if(!toast) return; toast.textContent = msg||'✅ Done!'; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), d); }
+
+    // ---------- COPY UPI ----------
+    window.copyUPI = function() {
+      const upiId = 'bhoiabhishek45@okhdfcbank';
+      if (navigator.clipboard?.writeText) { navigator.clipboard.writeText(upiId).then(()=>showToast('✅ UPI ID Copied!')).catch(()=>fallbackCopy(upiId)); }
+      else { fallbackCopy(upiId); }
+    };
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('✅ UPI ID Copied!'); } catch(e) { alert('UPI ID: '+text); }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- WHATSAPP REGISTRATION (WITH ALL FIELDS) ----------
+    window.sendWhatsApp = function() {
+      const select = document.getElementById('campSelector');
+      let campName, fee, location;
+      if (select?.value) { [campName, fee, location] = select.value.split('|'); }
+      else { campName='Warrior Endurance'; fee='499'; location='Gadhinglaj'; }
+
+      const name = document.getElementById('regName')?.value.trim() || '[Not provided]';
+      const phone = document.getElementById('regPhone')?.value.trim() || '[Not provided]';
+      const age = document.getElementById('regAge')?.value.trim() || '[Not provided]';
+      const district = document.getElementById('regDistrict')?.value.trim() || '[Not provided]';
+      const timing = document.getElementById('regTiming')?.value.trim() || 'Not mentioned';
+
+      if (!name || name === '[Not provided]' || !phone || phone === '[Not provided]' || !age || age === '[Not provided]' || !district || district === '[Not provided]') {
+        alert('⚠️ Please fill in Name, WhatsApp, Age, and District.');
+        return;
+      }
+
+      const message = `🇮🇳 *Jai Hind! New Registration*%0A%0A*Bootcamp:* ${campName}%0A*Fee:* ₹${fee}%0A*Location:* ${location}%0A%0A*Name:* ${name}%0A*WhatsApp:* ${phone}%0A*Age:* ${age}%0A*District:* ${district}%0A*1600m Timing:* ${timing}%0A%0A📎 *Payment Screenshot Attached Below*`;
+      window.open(`https://wa.me/918275507592?text=${message}`, '_blank');
+    };
+
+    // ---------- COUNTDOWN ----------
+    function updateCountdown() {
+      const targetDate = new Date('2026-12-10T06:00:00+05:30').getTime();
+      const now = Date.now();
+      const distance = targetDate - now;
+      const daysEl = document.getElementById('countdownDays'), hoursEl = document.getElementById('countdownHours'), minutesEl = document.getElementById('countdownMinutes'), secondsEl = document.getElementById('countdownSeconds');
+      const campNameEl = document.getElementById('campNameDisplay'), campLocEl = document.getElementById('campLocationDisplay');
+      if (distance < 0) {
+        if(daysEl) daysEl.textContent='00'; if(hoursEl) hoursEl.textContent='00'; if(minutesEl) minutesEl.textContent='00'; if(secondsEl) secondsEl.textContent='00';
+        if(campNameEl) campNameEl.textContent='Camp Ended'; if(campLocEl) campLocEl.textContent='';
+        return;
+      }
+      const days = Math.floor(distance/86400000), hours = Math.floor((distance%86400000)/3600000), minutes = Math.floor((distance%3600000)/60000), seconds = Math.floor((distance%60000)/1000);
+      if(daysEl) daysEl.textContent = days<10?'0'+days:days;
+      if(hoursEl) hoursEl.textContent = hours<10?'0'+hours:hours;
+      if(minutesEl) minutesEl.textContent = minutes<10?'0'+minutes:minutes;
+      if(secondsEl) secondsEl.textContent = seconds<10?'0'+seconds:seconds;
+      if(campNameEl) campNameEl.textContent = 'BIGGEST 1600M RUNNING EVENT';
+      if(campLocEl) campLocEl.textContent = 'Gadhinglaj';
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadReviews(); renderReviews(); initStarWidget();
+    });
+  })();
+</script>
+</body>
+</html>
